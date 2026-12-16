@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#1a56db"><meta name="description" content="Dashboard laporan prosentase stock opname dan posisi mutasi per PLU">
+  <title>SO Cetak Selisih — Laporan Stock Opname</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="card filter-card">
+      <header class="topbar"><div><p class="eyebrow">DASHBOARD INVENTORY</p><h1>Laporan Prosentase Stock Opname</h1></div><span class="live"><i></i>Sistem Live</span></header>
+      <form id="searchForm" class="form-grid">
+        <label class="field"><span>Masukkan kode toko</span><input id="storeId" type="text" placeholder="MASUKKAN KODE TOKO" autocomplete="off" required></label>
+        <label class="field"><span>Tanggal SO</span><input id="dateSo" type="date" required></label>
+        <button class="btn primary" id="searchBtn" type="submit">⌕ &nbsp; Tampilkan Laporan</button>
+      </form>
+      <button class="text-button" id="historyBtn" type="button">♙ &nbsp; Buka Riwayat (PIN)</button>
+    </section>
+    <div id="alert" class="alert hidden" role="alert"></div>
+    <section id="loading" class="card loading hidden"><div class="spinner"></div><h3>Memproses permintaan...</h3><p>Mengambil laporan dan posisi mutasi. Mohon tunggu.</p></section>
+    <section id="empty" class="card empty"><div class="empty-icon">⌕</div><h2>Silakan Masukkan Kode Toko</h2><p>Ketik kode toko dan tentukan tanggal SO, lalu tekan Tampilkan Laporan.</p></section>
+    <section id="report" class="card hidden">
+      <div class="report-head"><div><p class="eyebrow">HASIL PENCARIAN</p><h2>Hasil Laporan</h2><span class="connected">● Data laporan berhasil diterima</span></div><div class="actions"><button id="excelBtn" class="btn excel">⇩ Unduh Excel</button><button id="pdfBtn" class="btn pdf">▤ Cetak / PDF</button></div></div>
+      <div class="meta-grid" id="meta"></div>
+      <div class="stats-grid" id="stats"></div>
+      <div class="toolbar"><div class="sort-group"><span>Urutkan:</span><button class="chip active" data-sort="rack">Rack (urutan asli)</button><button class="chip" data-sort="selisih-desc">Selisih tertinggi</button><button class="chip" data-sort="selisih-asc">Minus ke Plus</button></div><div class="filters"><label>Rack <select id="rackFilter"><option value="all">Semua Rack</option></select></label><label class="toggle"><input type="checkbox" id="hideZero" checked> Sembunyikan Selisih 0</label></div></div>
+      <div class="search-row"><input id="itemSearch" type="search" placeholder="Cari PLU atau nama barang..."><span id="rowCount"></span></div>
+      <div class="table-wrap"><table><thead><tr><th>No</th><th>PLU</th><th>Nama Barang</th><th>Rack</th><th>Stock Fisik</th><th>Stock OH</th><th>Plus / Minus</th><th>Selisih Rupiah</th><th>Mutasi</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+      <div class="table-foot"><span id="subtotal"></span><span>Tekan PLU/baris untuk melihat detail mutasi.</span></div>
+    </section>
+    <footer>SO CETAK SELISIH <span>•</span> Laporan Stock Opname</footer>
+  </main>
+  <div id="modal" class="modal hidden"><div class="modal-backdrop" data-close="1"></div><section class="modal-box"><button class="modal-x" data-close="1">×</button><div id="modalContent"></div></section></div>
+</body></html>
